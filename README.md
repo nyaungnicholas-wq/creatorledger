@@ -6,7 +6,7 @@ CreatorLedger is a financial back-office built for content creators. Income from
 
 This repository contains the landing page and the free **Creator Tax + True-Profit Calculator** — a zero-signup tool that gives creators an instant estimate right in the browser.
 
-👉 **[Live demo](#)** _(add your deployed URL here)_
+👉 **[Live demo](https://nyaungnicholas-wq.github.io/creatorledger/)**
 
 ---
 
