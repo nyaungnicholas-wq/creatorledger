@@ -1,83 +1,72 @@
-# CreatorLedger
+# CreatorLedger — Free Creator Tax Calculator
 
-**Know your real profit. Never get wrecked at tax time.**
+**Estimate taxes on YouTube, Twitch, Patreon, TikTok and brand-deal income: your tax set-aside %, quarterly estimated payment and real take-home profit, in the browser.**
 
-CreatorLedger is a financial back-office built for content creators. Income from YouTube, Twitch, Patreon, TikTok, and brand deals lands in one messy pile — no withholding, no clear picture of what's actually yours. CreatorLedger turns that pile into three numbers every creator needs: your **real take-home profit**, exactly how much to **set aside for taxes**, and your **quarterly estimated payment**.
+[![License: MIT](https://img.shields.io/github/license/nyaungnicholas-wq/creatorledger)](LICENSE)
+[![Live demo](https://img.shields.io/badge/live%20demo-GitHub%20Pages-ec4899)](https://nyaungnicholas-wq.github.io/creatorledger/)
+[![No build step](https://img.shields.io/badge/build-none%20(static%20HTML)-informational)](index.html)
 
-This repository contains the landing page and the free **Creator Tax + True-Profit Calculator** — a zero-signup tool that gives creators an instant estimate right in the browser.
+[![CreatorLedger screenshot](docs/screenshot.png)](https://nyaungnicholas-wq.github.io/creatorledger/)
 
-👉 **[Live demo](https://nyaungnicholas-wq.github.io/creatorledger/)**
+**[Try the live calculator](https://nyaungnicholas-wq.github.io/creatorledger/)**
 
----
+Creator income from YouTube, Twitch, Patreon, TikTok and brand deals arrives with no tax withheld. CreatorLedger turns it into three numbers: how much to set aside for taxes, what to pay the IRS each quarter, and what is actually yours. This repository holds the landing page and the free, zero-signup Creator Tax + True-Profit Calculator.
 
-## What it does
+## Features
 
-### The free calculator
-Enter what you expect to earn this year across each platform, plus your business expenses, filing status, and state. Instantly see:
+- Income fields for YouTube, Twitch, Patreon, TikTok, brand deals and other income, plus business expenses
+- Filing status (single, married filing jointly, head of household) and an adjustable state tax estimate
+- Results: tax set-aside %, breakdown of self-employment, federal and state tax, quarterly payment, and real take-home profit
+- Runs entirely client-side; your income numbers never leave your browser
+- Single static `index.html`: no build step, no dependencies, no backend
+- Accessible (labeled inputs, visible focus states, `prefers-reduced-motion`) and responsive down to 375px
 
-- **Tax set-aside %** — the share of your income to hold back so April is never a surprise
-- **Full breakdown** — self-employment tax (15.3%), federal income tax, and estimated state tax
-- **Quarterly payment** — what to send the IRS each quarter to avoid underpayment penalties
-- **Real take-home profit** — what's genuinely yours after expenses and taxes
+## Quick start
 
-Everything runs **client-side** — your income numbers never leave your browser.
+```bash
+git clone https://github.com/nyaungnicholas-wq/creatorledger.git
+cd creatorledger
+python3 -m http.server 5321
+# open http://localhost:5321
+```
 
-### The tax model
-- 2025 federal tax brackets (single / married-joint / head-of-household)
-- Standard deduction per filing status
-- Self-employment tax (12.4% Social Security up to the wage base + 2.9% Medicare on 92.35% of net earnings)
-- The one-half self-employment-tax deduction
-- A simplified, adjustable state income-tax estimate
+Any static server works, or open `index.html` directly in a browser.
+
+## How the calculation works
+
+All logic is in the `<script>` at the bottom of `index.html` (`calc()`):
+
+1. **Net profit** = total platform income − business expenses.
+2. **Self-employment tax** on 92.35% of net profit: 12.4% Social Security up to the 2025 wage base ($176,100) plus 2.9% Medicare.
+3. **Federal income tax** on net profit − half of SE tax − the standard deduction for your filing status, using 2025 federal brackets.
+4. **State tax** = net profit × the state rate you choose (a simplified estimate).
+5. **Set-aside %** = total tax ÷ gross income; **quarterly payment** = total tax ÷ 4; **take-home** = gross − expenses − total tax.
 
 > **Not tax advice.** The calculator is a planning estimate. It does not account for the QBI deduction, tax credits, exact state/local rules, or other income. Always confirm with a tax professional before filing.
 
----
+## Project structure
 
-## Roadmap
-
-The calculator is a free preview of the full product. Planned:
-
-- **Connect your platforms** — automatic income sync across YouTube/AdSense, Twitch, Patreon, TikTok, Stripe, Gumroad, and more
-- **Real profit, always current** — one dashboard across every income source
-- **Auto tax set-aside** — a running quarterly number that updates as you earn
-- **Creator-specific deductions** — catch the write-offs generic tools miss
-- **No QuickBooks required** — built for creators, not accountants
-
-Join the waitlist from the site to get early access.
-
----
-
-## Tech
-
-- Single static `index.html` — no build step, no dependencies, no backend
-- Vanilla HTML/CSS/JS with a glassmorphism dark theme (IBM Plex Sans)
-- Accessible (labeled inputs, visible focus states, `prefers-reduced-motion`) and responsive down to 375px
-
-## Run locally
-
-Any static server works:
-
-```bash
-python3 -m http.server 5321
-# then open http://localhost:5321
+```
+index.html          landing page, styles and calculator (vanilla HTML/CSS/JS)
+docs/screenshot.png README / social preview image
+LICENSE             MIT
 ```
 
 ## Deploy
 
-It's a single static file — drop it on **Netlify**, **Vercel**, **Cloudflare Pages**, or **GitHub Pages**.
+It is one static file: host it on GitHub Pages (Settings → Pages → Source: `main` / root), Netlify, Vercel or Cloudflare Pages.
 
-To enable **GitHub Pages**: repo **Settings → Pages → Source: `main` / root**, then open the published URL.
+### Collecting waitlist emails
 
-## Collecting waitlist emails
+The waitlist form stores signups in the browser as a fallback. To capture real emails, create a free form at [Formspree](https://formspree.io) and set the `FORMSPREE_ID` constant near the bottom of the `<script>` in `index.html`.
 
-The waitlist form works out of the box (it stores signups locally in the browser as a fallback). To capture real emails:
+## Roadmap
 
-1. Create a free form at [Formspree](https://formspree.io).
-2. In `index.html`, set the `FORMSPREE_ID` constant near the bottom of the `<script>` to your form ID.
+The calculator is a free preview of a planned product: automatic income sync across YouTube/AdSense, Twitch, Patreon, TikTok, Stripe, Gumroad and more; one profit dashboard; a running quarterly tax set-aside; and creator-specific deductions. Join the waitlist on the site for early access.
 
-That's it — submissions will then POST to your Formspree inbox.
+## Contributing
 
----
+Issues and pull requests are welcome. Keep it a single dependency-free static file. If you change tax figures (brackets, standard deduction, wage base), cite the IRS source in the PR.
 
 ## License
 
